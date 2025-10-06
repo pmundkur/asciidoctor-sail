@@ -279,7 +279,7 @@ module Asciidoctor
       named :sail
 
       def process(parent, target, attrs)
-        logger.info "Including Sail source #{target} #{attrs}"
+        logger.info "Including Sail source block #{target} #{attrs}"
         loc = parent.document.reader.cursor_at_mark
 
         source, type, from = get_source parent.document, target, attrs, loc
@@ -339,6 +339,7 @@ module Asciidoctor
       end
 
       def process(doc, reader, target, attrs)
+        logger.info "Including Sail wavedrom include #{target} #{attrs}"
         target.delete_prefix! 'sailwavedrom:'
         json, = get_sourcemap doc, attrs, reader.cursor_at_mark
         json, = get_sail_object json, target, attrs
@@ -369,6 +370,7 @@ module Asciidoctor
       end
 
       def process(doc, reader, target, attrs)
+        logger.info "Including Sail doc comment #{target} #{attrs}"
         target.delete_prefix! 'sailcomment:'
         json, = get_sourcemap doc, attrs, reader.cursor_at_mark
         json, = get_sail_object json, target, attrs
